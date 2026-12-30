@@ -17,6 +17,7 @@ const LABELS = {
   "12to4": "12-4",
   "4to6I": "2-5.30(I)",
   "4to6II": "4-6(II)",
+  "4to6III": "4-6(III)",
   "8to2": "8-2",
   "2to8": "2-8",
   "Night": "Night",
@@ -25,7 +26,7 @@ const LABELS = {
 /* columns whose values live in their own database field rather than the slots list */
 const FIELD_COLS = { "Leave": "leave", "Night Off": "night_off" };
 /* order columns should prefer, while keeping any extra uploaded columns */
-const COL_ORDER = ["Leave", "8to12", "12to4", "4to6I", "4to6II", "8to2", "2to8", "Night", "Night Off"];
+const COL_ORDER = ["Leave", "8to12", "12to4", "4to6I", "4to6II", "4to6III", "8to2", "2to8", "Night", "Night Off"];
 function labelOf(key, day) {
   /* Saturday 2-8 shift runs 4-8 instead */
   if (key === "2to8" && day && String(day.day_name || "").trim().toLowerCase() === "saturday") return "4-8";
